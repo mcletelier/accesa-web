@@ -36,14 +36,19 @@ const escapeHtml = (s) =>
 // Spam conocido: «Hola, quería saber su precio» en idiomas al azar. No incluye español ni inglés,
 // para no bloquear consultas reales de precio.
 const PRECIO_LATINO =
-  /(^|[^a-zà-ÿ])(pr[äa]is|preis|prijs|pris(en)?|prezzo|pre[çc]o|pre[țţ]ul|cijen[aeu]|hinta|kaina|fiyat|árat|verð|qiymət)(?![a-zà-ÿ])/i;
-const PRECIO_OTRAS_ESCRITURAS = /(цен|цін|баға|τιμ|מחיר|سعر|قیمت|價格|价格|価格|가격)/i;
+  /(^|[^a-zà-ÿ])(pr[äa]is|preis|prijs|pris(en)?|prezzo|pre[çc]o|pre[țţ]ul|cijen[aeu]|hinta|kaina|fiyat|árat|verð|qiymət|giá|çmim(in|i)?|cenu)(?![a-zà-ÿ])/i;
+const PRECIO_OTRAS_ESCRITURAS = /(цен|цін|баға|τιμ|מחיר|سعر|قیمت|價格|价格|価格|가격|মূল্য|मूल्य|कीमत|ราคา)/i;
 const esSpamDePrecio = (s) => PRECIO_LATINO.test(s) || PRECIO_OTRAS_ESCRITURAS.test(s);
+
+// Firma del robot que envía el spam de precio desde oct 2026 (nombre «RobertAlcot», organización «google»)
+const esFirmaConocida = (f) =>
+  /^robert\s*alcot$/i.test(f.nombre) && /^google$/i.test(f.organizacion);
 
 /** Devuelve el motivo si el envío parece de un robot; si no, null. */
 function esRobot(data, f) {
   // 1) Campo trampa oculto lleno
   if (clean(data.sitio_web, 200)) return 'campo trampa';
+  if (esFirmaConocida(f)) return 'firma de robot conocido';
 
   const fv = Number(data.fv);
   const conJs = Number.isFinite(fv) && fv > 0;
