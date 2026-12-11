@@ -7,6 +7,9 @@ tags:
   - Documentos accesibles
   - Educación superior
   - Normativa chilena
+image: /images/blog/wes-hicks-4-EeTnaC1S4-unsplash.jpg
+imageAlt: Joven con audífonos sentado frente a un computador portátil, con las
+  manos entrelazadas bajo el mentón, mirando la pantalla con concentración.
 draft: false
 ---
 Para la mayoría de las personas, un PDF es un PDF: se abre, se lee, se subraya. Para una estudiante ciega que usa un lector de pantalla, un PDF puede ser un texto perfectamente navegable o una imagen muda. Si alguien fotocopió un capítulo, lo escaneó y lo subió a la plataforma del curso, para su lector de pantalla esa lectura obligatoria no tiene ni una sola palabra.
