@@ -98,6 +98,7 @@ const serviceLd = {
   </div>
 
   <div class="post-body">
+    <div class="sp-norma">
     <div class="prose">
       <h2>Qué exige la normativa chilena</h2>
       <p>Los organismos del Estado tienen obligaciones concretas de accesibilidad digital:</p>
@@ -108,7 +109,11 @@ const serviceLd = {
         <li><strong>Guía de accesibilidad web de SENADIS</strong>, actualizada a WCAG 2.1 e incorporando la versión 2.2. Es la referencia técnica para implementarla.</li>
       </ul>
       <p>Nosotras auditamos con <strong>WCAG 2.2 nivel AA</strong>, el estándar internacional vigente. Cubre lo que pide la norma chilena y deja a su institución preparada para lo que viene.</p>
+    </div>
+    <img class="sp-norma-img" src="/images/sector-publico-equipo.jpg" alt="Equipo de trabajo reunido en una sala de reuniones, revisando datos en una pantalla." width="1200" height="800" loading="lazy" decoding="async" />
+    </div>
 
+    <div class="prose">
       <h2>Qué hacemos</h2>
     </div>
     <ul class="sp-cards" role="list">
@@ -195,6 +200,8 @@ const serviceLd = {
 .sp-cta-links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-start; margin-bottom: 0; }
 .sp-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 3rem; align-items: center; }
 .sp-hero-img { width: 100%; height: auto; }
+.sp-norma { display: grid; grid-template-columns: minmax(0, 68ch) minmax(0, 1fr); gap: 3rem; align-items: center; max-width: 1200px; }
+.sp-norma-img { width: 100%; height: auto; margin-top: 3rem; }
 .sp-exp {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem;
   max-width: 1100px; margin-top: 0.5rem;
@@ -205,5 +212,7 @@ const serviceLd = {
   .sp-hero { grid-template-columns: 1fr; }
   .sp-hero-img { max-width: 320px; }
   .sp-exp { grid-template-columns: 1fr; }
+  .sp-norma { grid-template-columns: 1fr; }
+  .sp-norma-img { margin-top: 0; }
 }
 </style>
