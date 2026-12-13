@@ -1,0 +1,144 @@
+---
+/**
+ * Aviso de cookies + Google Analytics 4.
+ * - Analytics NO se carga hasta que la persona acepta (sin JS, nunca se carga).
+ * - Aceptar y Rechazar tienen el mismo peso visual.
+ * - Es una región (no un modal): no atrapa el foco ni bloquea la página.
+ * - Cualquier botón con [data-cookie-prefs] vuelve a abrir el aviso.
+ */
+interface Props { lang: 'es' | 'en' }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const GA_ID = 'G-ZJ5TKCTDLC';
+---
+<section id="cookie-consent" class="cc" hidden aria-labelledby="cc-title" data-ga-id={GA_ID}>
+  <div class="cc-inner">
+    <div class="cc-text">
+      <h2 id="cc-title" class="cc-title">{es ? 'Cookies de medición' : 'Analytics cookies'}</h2>
+      <p>
+        {es
+          ? 'Usamos Google Analytics para saber cuántas personas visitan el sitio y qué contenidos les sirven. Solo se activa si aceptas. No usamos cookies publicitarias.'
+          : 'We use Google Analytics to understand how many people visit the site and which content helps them. It only runs if you accept. We do not use advertising cookies.'}
+      </p>
+    </div>
+    <div class="cc-actions">
+      <button type="button" class="cc-btn" data-cc="granted">{es ? 'Aceptar' : 'Accept'}</button>
+      <button type="button" class="cc-btn" data-cc="denied">{es ? 'Rechazar' : 'Decline'}</button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var KEY = 'accesa-consent';
+  var box = document.getElementById('cookie-consent');
+  if (!box) return;
+  var GA_ID = box.getAttribute('data-ga-id');
+  var loaded = false;
+
+  function getChoice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function setChoice(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function loadGA() {
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  function clearGACookies() {
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name.indexOf('_ga') === 0) {
+        ['', '; domain=.accesa.agency', '; domain=accesa.agency'].forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      }
+    });
+  }
+
+  function show(focus) {
+    box.hidden = false;
+    document.body.style.paddingBottom = box.offsetHeight + 'px'; // no tapar contenido enfocado (WCAG 2.4.11)
+    if (focus) box.querySelector('.cc-btn').focus();
+  }
+  function hide() {
+    box.hidden = true;
+    document.body.style.paddingBottom = '';
+  }
+
+  box.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-cc]');
+    if (!btn) return;
+    var v = btn.getAttribute('data-cc');
+    var before = getChoice();
+    setChoice(v);
+    hide();
+    if (v === 'granted') loadGA();
+    else {
+      clearGACookies();
+      if (before === 'granted' && loaded) location.reload(); // descarga Analytics de la página
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cookie-prefs]')) { e.preventDefault(); show(true); }
+  });
+
+  var choice = getChoice();
+  if (choice === 'granted') loadGA();
+  else if (choice !== 'denied') show(false);
+})();
+</script>
+
+<style is:global>
+.cc {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10000;
+  background: #1A1A1A; color: #FAF6EE;
+  border-top: 4px solid #C4522A;
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.cc[hidden] { display: none; }
+.cc-inner {
+  max-width: 1100px; margin: 0 auto; padding: 1.1rem 1.5rem;
+  display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.cc-text { flex: 1 1 420px; }
+.cc-title {
+  font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 0.3rem; color: #E8A030;
+}
+.cc-text p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.cc-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.cc-btn {
+  min-height: 44px; min-width: 120px; padding: 0.6rem 1.2rem;
+  font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em;
+  background: #FAF6EE; color: #1A1A1A; border: 2px solid #FAF6EE; cursor: pointer;
+}
+.cc-btn:hover { background: #E8A030; border-color: #E8A030; }
+.cc-btn:focus-visible { outline: 3px solid #E8A030; outline-offset: 3px; }
+
+/* Enlace "Cookies" del pie de página (es un botón con aspecto de enlace) */
+.cookie-prefs-link {
+  background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-decoration: underline;
+}
+.footer-links .cookie-prefs-link, .b-footer-links .cookie-prefs-link {
+  font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  color: rgba(255,255,255,0.75);
+}
+.b-footer-links .cookie-prefs-link { font-family: 'Space Mono', monospace; }
+.footer-links .cookie-prefs-link:hover, .b-footer-links .cookie-prefs-link:hover { text-decoration: underline; }
+@media (max-width: 768px) { .footer-links .cookie-prefs-link { font-size: 0.65rem; } }
+.cookie-prefs-link:focus-visible { outline: 3px solid #E8A030; outline-offset: 3px; }
+</style>

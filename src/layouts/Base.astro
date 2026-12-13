@@ -1,4 +1,5 @@
 ---
+import CookieConsent from '../components/CookieConsent.astro';
 /**
  * Plantilla base de todas las páginas: <head>, favicons, fuentes y SEO.
  * El contenido de cada página va en el <slot />.
@@ -19,6 +20,21 @@ const { lang, title, description, path, alternates, ogType = 'website', ogImage 
 const site = 'https://accesa.agency';
 const canonical = new URL(path, site).href;
 const image = ogImage ? new URL(ogImage, site).href : undefined;
+const isHome = path === '/' || path === '/en/';
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Accesa',
+  url: 'https://accesa.agency/',
+  logo: 'https://accesa.agency/favicon-512.png',
+  email: 'accesa.agency@gmail.com',
+  description: lang === 'es'
+    ? 'Agencia chilena de accesibilidad digital: auditorías WCAG 2.2, documentos accesibles y diseño inclusivo.'
+    : 'Chilean digital accessibility agency: WCAG 2.2 audits, accessible documents and inclusive design.',
+  areaServed: ['CL', 'Latin America'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Santiago', addressCountry: 'CL' },
+  knowsAbout: ['Accesibilidad web', 'WCAG 2.2', 'Documentos accesibles', 'Ley 21.015', 'Ley 20.422'],
+};
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -45,10 +61,16 @@ const image = ogImage ? new URL(ogImage, site).href : undefined;
 <meta property="og:url" content={canonical}/>
 <meta property="og:locale" content={lang === 'es' ? 'es_CL' : 'en_US'}/>
 {image && <meta property="og:image" content={image}/>}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}/>
+<meta name="twitter:title" content={title}/>
+{description && <meta name="twitter:description" content={description}/>}
+{image && <meta name="twitter:image" content={image}/>}
+{isHome && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <slot name="head" />
 </head>
 <body>
 <slot />
+<CookieConsent lang={lang} />
 </body>
 </html>
