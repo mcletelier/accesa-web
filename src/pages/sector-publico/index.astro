@@ -81,7 +81,7 @@ const serviceLd = {
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(serviceLd)} />
 <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
 <BlogHeader />
-<main id="main-content">
+<main id="main-content" class="sp-page">
   <div class="b-hero sp-hero">
     <div class="sp-hero-text">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
@@ -200,4 +200,7 @@ const serviceLd = {
   .sp-norma { grid-template-columns: 1fr; }
   .sp-norma-img { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
 }
+.sp-page .prose { color: #5A5856; font-size: 1rem; }
+.sp-page .prose strong { color: #3A3836; }
+.sp-card p { color: #5A5856; }
 </style>
