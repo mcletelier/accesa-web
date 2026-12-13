@@ -128,17 +128,12 @@ const serviceLd = {
 
     <div class="prose">
       <h2>Experiencia</h2>
-    </div>
-    <div class="sp-exp">
-      <section class="prose" aria-labelledby="exp-a11y">
-      <h3 id="exp-a11y">En accesibilidad</h3>
+      <h3>En accesibilidad</h3>
       <ul>
         <li>Documentos accesibles para <strong>FOSIS</strong> y <strong>BancoEstado</strong>.</li>
         <li>Recomendaciones de accesibilidad para el sitio web de un servicio público, dentro de una consultoría de experiencia de usuario (2026).</li>
       </ul>
-      </section>
-      <section class="prose" aria-labelledby="exp-ux">
-      <h3 id="exp-ux">En diseño e investigación de usuarios para instituciones</h3>
+      <h3>En diseño e investigación de usuarios para instituciones</h3>
       <ul>
         <li>Universidad Andrés Bello: diseño gráfico y conceptual de la intranet de Recursos Humanos.</li>
         <li>Universidad Adolfo Ibáñez: mantenimiento de los sitios web de la universidad.</li>
@@ -147,10 +142,7 @@ const serviceLd = {
         <li>Servicio de Salud Ñuble: investigación UX con entrevistas, sistematización y user personas.</li>
         <li>ONG Mujeres del Pacífico: diseño del sitio web de su programa de emprendimiento.</li>
       </ul>
-      </section>
-    </div>
 
-    <div class="prose">
       <h2>Cómo trabajamos</h2>
       <ol>
         <li><strong>Conversación inicial.</strong> Entendemos qué sitios, plataformas o documentos quieren revisar y para cuándo.</li>
@@ -202,16 +194,9 @@ const serviceLd = {
 .sp-hero-img { width: 100%; height: auto; }
 .sp-norma { display: grid; grid-template-columns: minmax(0, 68ch) minmax(0, 1fr); gap: 3.5rem; align-items: stretch; }
 .sp-norma-img { width: 100%; height: 100%; min-height: 380px; object-fit: cover; object-position: 35% center; }
-.sp-exp {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem;
-  max-width: 1100px; margin-top: 0.5rem;
-}
-.sp-exp .prose { max-width: none; }
-.sp-exp h3 { margin-top: 1rem; }
 @media (max-width: 900px) {
   .sp-hero { grid-template-columns: 1fr; }
   .sp-hero-img { max-width: 320px; }
-  .sp-exp { grid-template-columns: 1fr; }
   .sp-norma { grid-template-columns: 1fr; }
   .sp-norma-img { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
 }
