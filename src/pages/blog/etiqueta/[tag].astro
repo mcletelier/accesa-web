@@ -23,6 +23,7 @@ const { name, posts } = Astro.props as { name: string; posts: Post[] };
 const { tag } = Astro.params;
 ---
 <Base lang="es" title={`${name} — Blog de Accesa`} description={`Artículos de Accesa sobre ${name}.`} path={`/blog/etiqueta/${tag}/`}>
+<meta slot="head" name="robots" content="noindex, follow" />
 <BlogHeader current="blog" />
 <main id="main-content">
   <div class="b-hero">
@@ -38,6 +39,13 @@ const { tag } = Astro.params;
     <p class="b-intro">{posts.length} {posts.length === 1 ? 'artículo' : 'artículos'} sobre este tema.</p>
   </div>
   <div class="b-wrap">
+    {tag === 'sector-publico' && (
+      <aside class="tag-servicio" aria-labelledby="tag-servicio-titulo">
+        <h2 id="tag-servicio-titulo">¿Trabaja en una institución pública?</h2>
+        <p>Conozca cómo ayudamos a municipios, servicios públicos y universidades a cumplir la normativa de accesibilidad digital.</p>
+        <p><a href="/sector-publico/">Ver servicios para el sector público</a></p>
+      </aside>
+    )}
     <ol class="post-list" role="list">
       {posts.map((post) => <li><PostCard post={post} /></li>)}
     </ol>
@@ -45,3 +53,15 @@ const { tag } = Astro.params;
 </main>
 <BlogFooter />
 </Base>
+
+<style>
+.tag-servicio {
+  margin: 0 0 2.5rem; padding: 1.4rem 1.6rem;
+  background: #fff; border: 1px solid #e3dccd; border-left: 5px solid var(--tierra);
+}
+.tag-servicio h2 { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.4rem; margin: 0 0 0.4rem; }
+.tag-servicio p { margin: 0 0 0.6rem; line-height: 1.6; }
+.tag-servicio p:last-child { margin: 0; }
+.tag-servicio a { color: var(--tierra-texto); font-weight: 700; text-underline-offset: 3px; }
+.tag-servicio a:focus-visible { outline: 3px solid #E8A030; outline-offset: 3px; }
+</style>

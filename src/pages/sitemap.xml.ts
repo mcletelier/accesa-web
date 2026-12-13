@@ -26,10 +26,7 @@ export const GET: APIRoute = async () => {
       priority: '0.7',
       lastmod: isoDate(p.data.updated ?? p.data.date),
     })),
-    ...[...new Set(posts.flatMap((p) => p.data.tags.map(tagSlug)))].map((t) => ({
-      path: `/blog/etiqueta/${t}/`,
-      priority: '0.4',
-    })),
+    // Las páginas de etiquetas llevan noindex: no van en el sitemap.
   ];
 
   const url = (e: Entry) => {
