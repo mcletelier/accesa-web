@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import BlogHeader from '../../components/BlogHeader.astro';
+import BlogFooter from '../../components/BlogFooter.astro';
+import '../../styles/blog.css';
+
+const path = '/sector-publico/';
+const servicios = [
+  {
+    t: 'Auditoría WCAG 2.2 AA',
+    d: 'Revisamos su sitio o plataforma con herramientas automáticas y revisión manual: teclado, lector de pantalla, contraste, formularios y documentos enlazados. Entregamos un informe con cada problema, dónde está y a qué criterio corresponde.',
+  },
+  {
+    t: 'Plan de acción',
+    d: 'Ordenamos los hallazgos por impacto y esfuerzo, con indicaciones concretas para su equipo o proveedor de desarrollo. Así se sabe qué corregir primero.',
+  },
+  {
+    t: 'Documentos accesibles',
+    d: 'Informes, actas, formularios, bases y plantillas en Word y PDF que se pueden leer con lector de pantalla: estructura de títulos, tablas, textos alternativos y orden de lectura.',
+  },
+  {
+    t: 'Revisión periódica',
+    d: 'Volvemos a revisar después de las correcciones o de cambios importantes en el sitio, y entregamos un informe de avance.',
+  },
+  {
+    t: 'Sello Accesa',
+    d: 'Se otorga solo después de nuestra revisión manual y de que se corrigen los problemas críticos. No es un puntaje automático.',
+  },
+  {
+    t: 'Capacitación a medida',
+    d: 'Sesiones para equipos de comunicaciones, contenidos o desarrollo, enfocadas en lo que publican todos los días.',
+  },
+];
+
+const faq = [
+  {
+    q: '¿Qué norma de accesibilidad web aplica a los organismos públicos en Chile?',
+    a: 'El Decreto Supremo N°1 de 2015 del Ministerio Secretaría General de la Presidencia aprueba la norma técnica sobre sistemas y sitios web de los órganos de la Administración del Estado, en el marco de la Ley 20.422. Esa norma toma como referencia las pautas WCAG 2.0.',
+  },
+  {
+    q: 'Si la norma usa WCAG 2.0, ¿por qué auditar con WCAG 2.2?',
+    a: 'WCAG 2.2 incluye todo lo de 2.0 y agrega criterios importantes para personas con baja visión, discapacidad motriz o cognitiva, y para el uso en celulares. Además, desde 2025 es norma internacional (ISO/IEC 40500:2025). Auditar con 2.2 cubre la exigencia actual y deja a su institución preparada para una actualización de la norma.',
+  },
+  {
+    q: '¿Sirve solo una revisión automática?',
+    a: 'No. Las herramientas automáticas detectan una parte de los problemas. Otros, como el orden del foco, el sentido de los textos alternativos o si un formulario se puede completar con lector de pantalla, solo se detectan con revisión manual.',
+  },
+  {
+    q: '¿Cómo podemos contratar a Accesa?',
+    a: 'Enviamos una cotización formal según el alcance, para que su institución la gestione por el mecanismo de compra que corresponda.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Accesibilidad digital para instituciones públicas',
+  serviceType: 'Auditoría de accesibilidad web WCAG 2.2',
+  provider: { '@type': 'Organization', name: 'Accesa', url: 'https://accesa.agency/' },
+  areaServed: { '@type': 'Country', name: 'Chile' },
+  audience: { '@type': 'Audience', audienceType: 'Municipios, servicios públicos, universidades y fundaciones' },
+};
+---
+<Base
+  lang="es"
+  title="Accesibilidad web para el sector público en Chile — Accesa"
+  description="Auditorías WCAG 2.2, plan de acción y documentos accesibles para municipios, servicios públicos, universidades y fundaciones. Cumpla la norma técnica del DS 1/2015 y la Ley 20.422."
+  path={path}
+>
+<script type="application/ld+json" slot="head" set:html={JSON.stringify(serviceLd)} />
+<script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
+<BlogHeader />
+<main id="main-content">
+  <div class="b-hero">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="/">Inicio</a></li>
+        <li aria-current="page">Sector público</li>
+      </ol>
+    </nav>
+    <p class="b-eyebrow">Sector público</p>
+    <h1 class="b-title">Accesibilidad digital para <em>instituciones públicas</em></h1>
+    <p class="b-intro">Ayudamos a municipios, servicios públicos, universidades y fundaciones a que sus sitios, trámites y documentos se puedan usar por todas las personas, y a cumplir la normativa chilena.</p>
+  </div>
+
+  <div class="post-body">
+    <div class="prose">
+      <h2>Qué exige la normativa chilena</h2>
+      <p>Los organismos del Estado tienen obligaciones concretas de accesibilidad digital:</p>
+      <ul>
+        <li><strong>Ley 20.422</strong> sobre igualdad de oportunidades e inclusión social de personas con discapacidad. Es la base del deber de accesibilidad.</li>
+        <li><strong>Decreto Supremo N°1 de 2015</strong> (Ministerio Secretaría General de la Presidencia). Aprueba la norma técnica sobre sistemas y sitios web de los órganos de la Administración del Estado y toma como referencia las pautas WCAG 2.0.</li>
+        <li><strong>Ley 21.180 de Transformación Digital del Estado.</strong> Al llevar los trámites a medios electrónicos, considera condiciones de accesibilidad para las plataformas, y el Sistema de Transformación Digital refuerza el cumplimiento de la norma de 2015.</li>
+        <li><strong>Guía de accesibilidad web de SENADIS</strong>, actualizada a WCAG 2.1 e incorporando la versión 2.2. Es la referencia técnica para implementarla.</li>
+      </ul>
+      <p>Nosotras auditamos con <strong>WCAG 2.2 nivel AA</strong>, el estándar internacional vigente. Cubre lo que pide la norma chilena y deja a su institución preparada para lo que viene.</p>
+
+      <h2>Qué hacemos</h2>
+    </div>
+    <ul class="sp-cards" role="list">
+      {servicios.map((s) => (
+        <li class="sp-card">
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="prose">
+      <h2>Experiencia</h2>
+      <h3>En accesibilidad</h3>
+      <ul>
+        <li>Documentos accesibles para <strong>FOSIS</strong> y <strong>BancoEstado</strong>.</li>
+        <li>Recomendaciones de accesibilidad para el sitio web de un servicio público, dentro de una consultoría de experiencia de usuario (2026).</li>
+      </ul>
+      <h3>En diseño e investigación de usuarios para instituciones</h3>
+      <ul>
+        <li>Universidad Andrés Bello: diseño gráfico y conceptual de la intranet de Recursos Humanos.</li>
+        <li>Universidad Adolfo Ibáñez.</li>
+        <li>SERCOTEC.</li>
+        <li>Servicio de Salud Ñuble: investigación UX con entrevistas, sistematización y user personas.</li>
+        <li>ONG Mujeres del Pacífico: diseño del sitio web de su programa de emprendimiento.</li>
+      </ul>
+
+      <h2>Cómo trabajamos</h2>
+      <ol>
+        <li><strong>Conversación inicial.</strong> Entendemos qué sitios, plataformas o documentos quieren revisar y para cuándo.</li>
+        <li><strong>Cotización.</strong> Enviamos una propuesta formal con alcance, plazos y entregables, para que la gestionen por el mecanismo de compra que corresponda.</li>
+        <li><strong>Auditoría.</strong> Revisamos una muestra representativa de páginas y flujos (por ejemplo, un trámite completo).</li>
+        <li><strong>Informe y plan de acción.</strong> Lo presentamos a su equipo y resolvemos dudas.</li>
+        <li><strong>Revisión de correcciones.</strong> Verificamos los cambios y, si corresponde, otorgamos el Sello Accesa.</li>
+      </ol>
+
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (
+        <>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </>
+      ))}
+    </div>
+  </div>
+
+  <aside class="post-cta" aria-labelledby="cta-titulo">
+    <h2 class="post-cta-title" id="cta-titulo">¿Quiere saber cómo está su sitio hoy?</h2>
+    <p>Pruebe gratis nuestro auditor automático o escríbanos para una revisión completa.</p>
+    <p class="sp-cta-links">
+      <a href="https://accesa-auditor.pages.dev/">Auditar mi sitio gratis</a>
+      <a href="/#contacto">Conversemos</a>
+    </p>
+  </aside>
+</main>
+<BlogFooter />
+</Base>
+
+<style>
+.sp-cards {
+  list-style: none; padding: 0; margin: 1.5rem 0 3rem;
+  display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.sp-card {
+  background: #fff; border: 1px solid #e3dccd; border-top: 4px solid var(--tierra);
+  padding: 1.25rem 1.4rem;
+}
+.sp-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.3rem; font-weight: 400; margin: 0 0 0.5rem; line-height: 1.25; }
+.sp-card p { margin: 0; font-size: 0.95rem; line-height: 1.65; }
+.sp-cta-links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: flex-start; margin-bottom: 0; }
+</style>

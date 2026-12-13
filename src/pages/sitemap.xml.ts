@@ -19,6 +19,7 @@ export const GET: APIRoute = async () => {
     { path: '/en/', priority: '0.9', alternates: home },
     { path: '/accesibilidad/', priority: '0.8', alternates: a11y },
     { path: '/en/accessibility/', priority: '0.7', alternates: a11y },
+    { path: '/sector-publico/', priority: '0.9' },
     { path: '/blog/', priority: '0.8', lastmod: posts[0] ? isoDate(posts[0].data.date) : undefined },
     ...posts.map((p) => ({
       path: `/blog/${p.id}/`,
